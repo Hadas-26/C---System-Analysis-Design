@@ -105,9 +105,7 @@ namespace MedicaidEmploymentVerificationApplication.Controllers
             return RedirectToAction("Login", "Account");
         }
 
-
-
-        public IActionResult Index()
+        public IActionResult AccessDenied()
         {
             return View();
         }

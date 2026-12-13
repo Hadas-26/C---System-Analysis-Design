@@ -13,7 +13,7 @@ namespace MedicaidEmploymentVerificationApplication.Models
         [Required]
         public string FirstName { get; set; } = string.Empty;
 
-        [StringLength(1, MinimumLength = 1, ErrorMessage = "Middle initial should be 1 character in length.")]
+        [StringLength(1, MinimumLength = 0, ErrorMessage = "Middle initial should be 1 character in length.")]
         public string? MiddleInitial { get; set; }
 
         [Required]
