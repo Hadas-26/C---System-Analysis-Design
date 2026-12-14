@@ -1,78 +1,56 @@
 ﻿{
-    const VolunteerStatus = document.getElementById('VolunteerStatus');
-
-    VolunteerStatus.addEventListener('change', function () {
-
-        if (VolunteerStatus.value === 'Active') {
-            volunteerDocsRequired = true;
-            AdjustRequiredDocs();
-        }
-        else {
-            volunteerDocsRequired = false;
-            AdjustRequiredDocs();
-        }
-
-    });
-
-    const EmploymentStatus = document.getElementById('EmploymentStatus');
-
-
-    EmploymentStatus.addEventListener('change', function () {
-
-        if (EmploymentStatus.value === 'EmployedHalftime' || EmploymentStatus.value === 'EmployedFulltime') {
-            employmentDocsRequired = true;
-            AdjustRequiredDocs();
-        }
-        else {
-            employmentDocsRequired = false;
-            AdjustRequiredDocs();
-
-        }
-    });
-
-    const EducationStatus = document.getElementById('EducationStatus');
-
-
-    EducationStatus.addEventListener('change', function () {
-
-        if (EducationStatus.value === 'FullTime' || EducationStatus.value === 'PartTime') {
-            educationDocsRequired = true;
-            AdjustRequiredDocs();
-        }
-        else {
-            educationDocsRequired = false;
-            AdjustRequiredDocs();
-        }
-    });
-
-
-
-
-    //Required documents
+    let isPregnant = document.getElementById('PregnancyStatus');
+    let isCaregiver = document.getElementById('CaregiverStatus');
+    let isDisabled = document.getElementById('DisabledStatus');
+    let isExempt = isPregnant.checked || isCaregiver.checked || isDisabled.checked;
 
     let volunteerDocsRequired = false;
     let employmentDocsRequired = false;
     let educationDocsRequired = false;
+
     let caregiverDocsRequired = false;
+    let disabilityDocsRequired = false;
+    let PregnancyDocsRequired = false;
 
     const requiredDocsSection = document.getElementById('requiredDocsSection');
+    const VolunteerStatus = document.getElementById('VolunteerStatus');
+    const EmploymentStatus = document.getElementById('EmploymentStatus');
+    const EducationStatus = document.getElementById('EducationStatus');
+
+    isPregnant.addEventListener('change', SetRequirements);
+    isCaregiver.addEventListener('change', SetRequirements);
+    isDisabled.addEventListener('change', SetRequirements);
+    
+    VolunteerStatus.addEventListener('change', SetRequirements);
+    EmploymentStatus.addEventListener('change', SetRequirements);
+    EducationStatus.addEventListener('change', SetRequirements);
+
 
 
     function AdjustRequiredDocs() {
-        if (volunteerDocsRequired || employmentDocsRequired || educationDocsRequired || caregiverDocsRequired) {
-            requiredDocsSection.classList.remove('d-none');
-            requiredDocsSection.innerHTML = '';
-        }
-        else {
+
+        requiredDocsSection.innerHTML = '';
+
+        if (!RequirementsPresent()) {
             requiredDocsSection.classList.add('d-none');
-            requiredDocsSection.innerHTML = '';
             return;
+        }
+
+        requiredDocsSection.classList.remove('d-none');
+
+        if (isExempt) {
+            requiredDocsSection.innerHTML += `
+                <div class="alert alert-info" role="alert">
+                    <strong>Note: you can supply documentation for 1 or more of
+                    the exemption that you qualify for; you do not need to submit for more than 1.
+                </div>
+            `;
         }
 
         if (volunteerDocsRequired) {
             requiredDocsSection.innerHTML += `
                 <div class="alert alert-warning" role="alert">
-                    <strong>Volunteer Documents:</strong> Please upload your volunteer hours documentation (e.g., time logs, supervisor verification).
+                    <strong>Volunteer Documents:</strong> Please upload your volunteer hours documentation (e.g. time logs, supervisor verification).
                 </div>
             `;
         }
@@ -80,7 +58,7 @@
         if (employmentDocsRequired) {
             requiredDocsSection.innerHTML += `
                 <div class="alert alert-warning" role="alert">
-                    <strong>Employment Documents:</strong> Please upload proof of employment (e.g., pay stubs, employment verification).
+                    <strong>Employment Documents:</strong> Please upload proof of employment (e.g. pay stubs, employment verification).
                 </div>
             `;
         }
@@ -93,15 +71,55 @@
             `;
         }
 
-        if (caregiverDocsRequired) {
+        if (PregnancyDocsRequired) {
             requiredDocsSection.innerHTML += `
                 <div class="alert alert-warning" role="alert">
-                    <strong>Caregiver Documents:</strong> Please upload your caregiver documentation (e.g., proof of relationship).
+                    <strong>Pregnancy Documents:</strong> Please upload your Pregnancy documentation (e.g. letter from your caregiver).
                 </div>
             `;
         }
 
+        if (disabilityDocsRequired) {
+            requiredDocsSection.innerHTML += `
+                <div class="alert alert-warning" role="alert">
+                    <strong>Disability Documents:</strong> Please upload your disability documents (e.g. letter from your caregiver).
+                </div>
+            `;
+        }
+
+        if (caregiverDocsRequired) {
+            requiredDocsSection.innerHTML += `
+                <div class="alert alert-warning" role="alert">
+                    <strong>Caregiver Documents:</strong> Please upload your caregiver documentation (e.g. proof of relationship).
+                </div>
+            `;
+        }
+        
+
     }
 
+    function SetRequirements() {
+        isExempt = isPregnant.checked || isCaregiver.checked || isDisabled.checked;
 
+        caregiverDocsRequired = isCaregiver.checked;
+        PregnancyDocsRequired = isPregnant.checked;
+        disabilityDocsRequired = isDisabled.checked;
+        educationDocsRequired = !isExempt && (EducationStatus.value === 'FullTime' || EducationStatus.value === 'PartTime');
+        employmentDocsRequired = !isExempt && (EmploymentStatus.value === 'EmployedHalftime' || EmploymentStatus.value === 'EmployedFulltime');
+        volunteerDocsRequired = !isExempt && (VolunteerStatus.value === 'Active');
+
+        AdjustRequiredDocs();
+    }
+
+    function RequirementsPresent() {
+        
+        return caregiverDocsRequired
+            || PregnancyDocsRequired
+            || disabilityDocsRequired
+            || educationDocsRequired
+            || employmentDocsRequired
+            || volunteerDocsRequired;
+    }
+
+    SetRequirements();
 }

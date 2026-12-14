@@ -13,7 +13,7 @@ namespace MedicaidEmploymentVerificationApplication.Utilities
         {
             var userManager = serviceProvider.GetRequiredService<UserManager<User>>();
 
-            string name = configuration["SeedEmployee:Username"];
+            string name = configuration["SeedEmployee:Username"] ?? throw new Exception($"{nameof(SeedIdentities)}: Employee username was null");
             if (await userManager.FindByNameAsync(name) == null)
             {
                 string password = configuration["SeedEmployee:Password"] ??
@@ -21,8 +21,8 @@ namespace MedicaidEmploymentVerificationApplication.Utilities
 
                 var user = new User
                 {
-                    FirstName = configuration["SeedEmployee:FirstName"],
-                    LastName = configuration["SeedEmployee:LastName"],
+                    FirstName = configuration["SeedEmployee:FirstName"] ?? throw new Exception($"{nameof(SeedIdentities)}: Employee username was null"),
+                    LastName = configuration["SeedEmployee:LastName"] ?? throw new Exception($"{nameof(SeedIdentities)}: Employee last name was null"),
                     UserName = configuration["SeedEmployee:Username"],
                 };
 
@@ -35,7 +35,7 @@ namespace MedicaidEmploymentVerificationApplication.Utilities
                 await userManager.AddToRoleAsync(user, "Employee");
             }
 
-            string applicantName = configuration["SeedApplicant:Username"];
+            string applicantName = configuration["SeedApplicant:Username"] ?? throw new Exception($"{nameof(SeedIdentities)}: Applicant username was null");
             if (await userManager.FindByNameAsync(applicantName) == null)
             {
                 string password = configuration["SeedApplicant:Password"] ??
@@ -43,8 +43,8 @@ namespace MedicaidEmploymentVerificationApplication.Utilities
 
                 var user = new User
                 {
-                    FirstName = configuration["SeedApplicant:FirstName"],
-                    LastName = configuration["SeedApplicant:LastName"],
+                    FirstName = configuration["SeedApplicant:FirstName"] ?? throw new Exception($"{nameof(SeedIdentities)}: Applicant first name was null"),
+                    LastName = configuration["SeedApplicant:LastName"] ?? throw new Exception($"{nameof(SeedIdentities)}: Applicant last name was null"),
                     UserName = configuration["SeedApplicant:Username"],
                 };
 

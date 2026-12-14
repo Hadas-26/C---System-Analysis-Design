@@ -3,25 +3,33 @@
 @model ApplyModel
 
 @{
-
     ViewBag.Title = "Apply";
-    
 }
-
-
-
 
 <div class="text-center mt-5 mb-5">
     <h1>Medicaid Application Form</h1>
 </div>
 
-
-
 <div class="row justify-content-center">
     <div class="col-8 offset-2 offset-md-0 col-md-10 col-lg-8">
         <div asp-validation-summary="All" class="text-danger"></div>
         <form asp-action="Apply" method="post" enctype="multipart/form-data">
+            
+            <h4 class="mt-4">
+                Personal Information
+                <span>
+                    <vc:information-component heading-text="Personal Info"
+                    body-text="This info helps us identify you individually, which allows us to associate your application and 
+                    Medicaid coverage with you and prevent fraud."></vc:information-component>
+                </span>
+            </h4>
+            <hr class="mt-2" />
 
+            <div class="row">
+                <span asp-validation-for="FirstName" class="text-danger col"></span>
+                <span asp-validation-for="MiddleInitial" class="text-danger col"></span>
+                <span asp-validation-for="LastName" class="text-danger col"></span>
+            </div>
             <div class="row g-3 mb-3">
 
                 <div class="col">
@@ -33,7 +41,7 @@
 
                 <div class="col col-sm-2">
                     <div class="form-floating">
-                        <input type="text" id="MiddleInitial" asp-for="MiddleInitial" class="form-control" required>
+                        <input type="text" id="MiddleInitial" asp-for="MiddleInitial" class="form-control">
                         <label asp-for="MiddleInitial">Middle Initial</label>
                     </div>
                 </div>
@@ -47,11 +55,16 @@
 
                         
             </div>
-
+            
+            
+            
+            <div class="row">
+                <span asp-validation-for="Sex" class="text-danger col"></span>
+            </div>
             <div class="col mb-3">
                 <div class="form-floating">
                     <select class="form-select" id="sex" asp-for="Sex" required>
-                        <option>Select a sex</option>
+                        <option value="">Select a sex</option>
                         @foreach(var s in MedicaidEmploymentVerificationApplication.Utilities.StaticData.Sexes)
                         {
                             <option value="@s">@s</option>
@@ -60,7 +73,11 @@
                     <label asp-for="Sex">Sex</label>
                 </div>
             </div>
+            
 
+            <div class="row">
+                <span asp-validation-for="StreetAddress" class="text-danger col"></span>
+            </div>
             <div class="row g-1 mb-3">
                 <div class="col">
                     <div class="form-floating">
@@ -70,7 +87,13 @@
                 </div>
             </div>
 
-                    
+            
+
+            <div class="row">
+                <span asp-validation-for="City" class="text-danger col"></span>
+                <span asp-validation-for="State" class="text-danger col"></span>
+                <span asp-validation-for="ZipCode" class="text-danger col"></span>
+            </div>
             <div class="row g-3 mb-3">
 
                 <div class="col-sm-7">
@@ -101,7 +124,12 @@
                 </div>
             </div>
 
-                        
+            
+
+            <div class="row">
+                <span asp-validation-for="PhoneNumber" class="text-danger col"></span>
+                <span asp-validation-for="EmailAddress" class="text-danger col"></span>
+            </div>
             <div class="row g-2 mb-3">
 
                 <div class="col-sm-5">
@@ -119,6 +147,20 @@
                 </div>
             </div>
 
+            
+            <h4 class="mt-4">
+                Qualifying Hours
+                <span>
+                    <vc:information-component heading-text="What Are Qualifying Hours?"
+                    body-text="Qualifying hours go directly toward your qualification for Medicaid benefits. These hours include
+                    hours worked, credit hours, and hours spent volunteering."></vc:information-component>
+                </span>
+            </h4>
+            <hr class="mt-2" />
+            
+            <div class="row">
+                <span asp-validation-for="VolunteerStatus" class="text-danger col"></span>
+            </div>
             <div class="row mb-3">
                 <div class="col col-sm-9">
                     <div class="form-floating">
@@ -130,6 +172,11 @@
                         <label asp-for="VolunteerStatus" class="form-label visually-hidden">Volunteer Status</label>
                     </div>
                 </div>
+                <span class="col-auto">
+                    <vc:information-component heading-text="Volunteer Status"
+                    body-text="Any amount of hours you spend volunteering counts toward work qualifying hours.
+                    If you spent time volunteering, let us know so we can put those hours toward your work hours."></vc:information-component>
+                </span>
 
                 <div class="col d-none" id="VolunteerHoursField">
                     <div class="form-floating">
@@ -139,6 +186,9 @@
                 </div>
             </div>
 
+            <div class="row">
+                <span asp-validation-for="EmploymentStatus" class="text-danger col"></span>
+            </div>
             <div class="row mb-3">
                 <div class="col-md-9 mb-3 mb-md-0">
                     <div class="form-floating">
@@ -153,6 +203,10 @@
                         <label asp-for="EmploymentStatus" class="form-label visually-hidden">Employment Status</label>
                     </div>
                 </div>
+                <span class="col-auto">
+                    <vc:information-component heading-text="Employment Status"
+                    body-text="This is the primary way to earn qualifying hours. If you are employed, let us know."></vc:information-component>
+                </span>
 
                 <div class="col d-none" id="EmploymentField">
                     <div class="form-floating">
@@ -167,6 +221,9 @@
                 </div>
             </div>
 
+            <div class="row">
+                <span asp-validation-for="EducationStatus" class="text-danger col"></span>
+            </div>
             <div class="row mb-3">
                 <div class="col-md-9 mb-3 mb-md-0">
                     <div class="form-floating">
@@ -179,6 +236,11 @@
                         <label asp-for="EducationStatus" class="form-label visually-hidden">Education Status</label>
                     </div>
                 </div>
+                <span class="col-auto">
+                    <vc:information-component heading-text="Educational Status"
+                    body-text="Credit hours count toward work hours. If you are attending an accredited institution
+                    let us know so we can put it toward your qualifying hours."></vc:information-component>
+                </span>
 
                 <div class="col d-none" id="EducationField">
                     <div class="form-floating">
@@ -188,9 +250,12 @@
                 </div>
             </div>
 
+            <div class="row">
+                <span asp-validation-for="MaritalStatus" class="text-danger col"></span>
+            </div>
             <div class="row mb-3">
 
-                <div class="form-floating">
+                <div class="form-floating col-md-9">
                     <select id="MaritalStatus" asp-for="MaritalStatus" class="form-select" required>
                         <option value="">Marital Status</option>
                         <option value="Single">Single</option>
@@ -200,44 +265,85 @@
                     </select>
                     <label asp-for="MaritalStatus" class="form-label visually-hidden">Marital Status</label>
                 </div>
+                <span class="col-auto">
+                    <vc:information-component heading-text="Marital Status"
+                    body-text="This helps us confirm your minimal household income requirements."></vc:information-component>
+                </span>
             </div>
 
+            
+            <h4 class="mt-4">Exemptions
+                <span>
+                    <vc:information-component heading-text="What Are Exemptions"
+                    body-text="Exemptions are exceptions to the rule that requires you to have a set amount of qualifying hours. Check any boxes that
+                    apply to you."></vc:information-component>
+                </span>
+            </h4>
+            <hr class="mt-2" />
+
+            <div class="row">
+                <span asp-validation-for="DisabilityStatus" class="text-danger col"></span>
+            </div>
             <div class="row mb-3">
                 <div class="col">
                     <input type="checkbox" id="DisabledStatus" asp-for="DisabilityStatus" class="form-check-input">
                     <label asp-for="DisabilityStatus" class="form-label me-2">Are you legally disabled?</label>
+                    <span>
+                        <vc:information-component heading-text="Disability Status" 
+                        body-text="If you are a disabled person, you quaify for the disability exemption and
+                            can be enrolled in Missouri HealthNet. Please be sure to upload documented proof of your disability
+                            to help us confirm your status. This should be in the form of a letter written by your medical provider."></vc:information-component>
+                    </span>
                 </div>
 
             </div>
 
+            <div class="row">
+                <span asp-validation-for="PregnancyStatus" class="text-danger col"></span>
+            </div>
             <div class="row mb-3">
                 <div class="col">
                     <input type="checkbox" id="PregnancyStatus" asp-for="PregnancyStatus" class="form-check-input">
                     <label asp-for="PregnancyStatus" class="form-label me-2">Are you pregnant?</label>
+                    <span>
+                        <vc:information-component heading-text="Pregnancy Status" 
+                        body-text="If you are pregnant, then you qualify for the pregnancy exemption and can become enrolled in
+                        Missouri HealthNet. To help us verify your pregnancy status, please upload proof of pregnancy. This should
+                        be in the form of a letter written from your medical provider."></vc:information-component>
+                    </span>
                 </div>
             </div>
 
+            <div class="row">
+                <span asp-validation-for="PrimaryCaregiverStatus" class="text-danger col"></span>
+            </div>
             <div class="row mb-3">
                 <div class="col">
                     <input type="checkbox" id="CaregiverStatus" asp-for="PrimaryCaregiverStatus" class="form-check-input">
                     <label asp-for="PrimaryCaregiverStatus" class="form-label me-2">Are you the primary caregiver of dependents?</label>
-                    <button type="button"
-                            class="btn p-0 border-0"
-                            data-bs-toggle="popover"
-                            data-bs-trigger="focus"
-                            data-bs-title="Caregiver Status"
-                            data-bs-placement="right"
-                            data-bs-content="A primary caregiver is someone who provides the majority of care for a dependent,
-                        such as a child, elderly person, or someone with a disability.
-                        This may include tasks such as feeding, bathing, administering medication,
-                        and providing emotional support.">
-                        <span class="bi bi-info-circle"></span>
-                    </button>
-
+                    <span>
+                        <vc:information-component heading-text="Caregiver Status"
+                            body-text="A primary caregiver is someone who provides the majority of care for a dependent,
+                            such as a child, elderly person, or someone with a disability.
+                            This may include tasks such as feeding, bathing, administering medication,
+                            and providing emotional support. If you are a caregiver for dependents, you qualify for the caregiver exemption.
+                            Be sure to upload documented proof of your caregiver status to help us verify and get you ensured quickly.
+                            This can be in the form of birth certificates, or other legal documentation."></vc:information-component>
+                    </span>
                 </div>
             </div>
 
-                    
+            
+            <h4 class="mt-4">Document Upload
+                <span>
+                    <vc:information-component heading-text="Documentation Purpose"
+                    body-text="Upload documentation to help
+                    us verify things about your application such as you work status, volunteer hours, exemption qualifications, etc.
+                    If you are required to upload any documentation, you will see popups hovering over the upload documents section
+                    which indicate which popups we will need to verify you."></vc:information-component>
+                </span>
+            </h4>
+            <hr class="mt-2" />
 
             <div class="row mb-3">
 
@@ -247,19 +353,11 @@
                 <label class="col-form-label col-md-3" for="Documentation">
                     Upload Documentation
                     <span>
-                        <button type="button"
-                                class="btn p-0 border-0 col-md-1"
-                                data-bs-toggle="popover"
-                                data-bs-trigger="focus"
-                                data-bs-placement="right"
-                                data-bs-title="Documentation"
-                                data-bs-content="Please upload all required documentation for your application.
-                            Required documentation depends on your specific circumstances. For instance, if you are pregnant, you may need to provide a doctor's note or medical records.
-                            If you are a primary caregiver, you may need to provide legal documents or proof of guardianship. If you are disabled, you may need to provide medical records or a disability determination letter.
-                            If you are employed, you may need to provide pay stubs or tax returns. If you are attending school, you may need to provide transcripts or enrollment verification.">
-
-                            <span class="bi bi-info-circle"></span>
-                        </button>
+                        <vc:information-component heading-text="Documentation"
+                        body-text="Please upload all required documentation for your application.
+                        Required documentation depends on your specific circumstances. For instance, if you are pregnant, you may need to provide a doctor's note or medical records.
+                        If you are a primary caregiver, you may need to provide legal documents or proof of guardianship. If you are disabled, you may need to provide medical records or a disability determination letter.
+                        If you are employed, you may need to provide pay stubs or tax returns. If you are attending school, you may need to provide transcripts or enrollment verification."></vc:information-component>
                     </span>
                 </label>
 
@@ -285,5 +383,8 @@
 @section Scripts {
     <script src="~/js/apply.js" asp-append-version="true"></script>
     <script src="~/js/apply-required-docs.js" asp-append-version="true"></script>
+    <script src="~/js/document_handler.js" asp-append-version="true"></script>
+    <script src="~/js/popover_script.js" asp-append-version="true"></script>
 	<partial name="_ValidationScriptsPartial" />
+    
 }

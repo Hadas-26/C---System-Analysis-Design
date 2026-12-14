@@ -1,0 +1,11 @@
+﻿@model (string, string)
+
+<button type="button"
+        class="btn p-0 border-0"
+        data-bs-toggle="popover"
+        data-bs-trigger="focus"
+        data-bs-title="@Model.Item1"
+        data-bs-placement="right"
+        data-bs-content="@Model.Item2">
+    <span class="bi bi-info-circle"></span>
+</button>

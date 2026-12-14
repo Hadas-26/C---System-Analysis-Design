@@ -46,7 +46,7 @@ namespace MedicaidEmploymentVerificationApplication.Controllers
                 PageSize = gridData.PageSize,
                 OrderByDirection = gridData.SortDirection,
                 OrderBy = s => s.SeenByEmployee,
-                ThenBy = s => s.IsApproved,
+                ThenBy = s => s.IsApproved!,
             };
 
 

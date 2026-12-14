@@ -12,6 +12,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using System.Diagnostics;
 using System.Security.Claims;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace MedicaidEmploymentVerificationApplication.Controllers
 {
@@ -72,6 +73,10 @@ namespace MedicaidEmploymentVerificationApplication.Controllers
         [HttpPost]
         public async Task<IActionResult> Apply(ApplyModel model)
         {
+            ValidateEmployementHours_EmployerName(model);
+            ValidateCreditHours(model);
+            ValidateVolunteerHours(model);
+
             if(ModelState.IsValid)
             {
                 try
@@ -138,15 +143,15 @@ namespace MedicaidEmploymentVerificationApplication.Controllers
 
             var documents = documentData.List(new QueryOptions<ApplicationDocument>
             {
-                Where = d => d.ApplicationId == application.Id,
+                Where = d => d.ApplicationId == application!.Id,
                 Includes = "Application"
             });
 
             var model = new CheckStatusViewModel
             {
-                Application = application,
+                Application = application!,
                 Documents = documents.ToList(),
-                ApplicationStatus = status
+                ApplicationStatus = status!
             };
 
             status?.SeenByApplicant = true;
@@ -280,6 +285,37 @@ namespace MedicaidEmploymentVerificationApplication.Controllers
                 documentData.Save();
             }   
         }
+
+        private void ValidateEmployementHours_EmployerName(ApplyModel model)
+        {
+            var eStatus = new List<string> { "EmployedHalftime", "EmployedFulltime" };
+            if (eStatus.Contains(model.EmploymentStatus))
+            {
+                if (string.IsNullOrWhiteSpace(model.EmployerName))
+                    ModelState.AddModelError(nameof(ApplyModel.EducationHours), "Please provide employer's name");
+                if (model.HourlyRate == null || model.HourlyRate == 0)
+                    ModelState.AddModelError(nameof(ApplyModel.EducationHours), "Please provide your hourly rate.");
+            }
+        }
+        private void ValidateCreditHours(ApplyModel model)
+        {
+            
+            var eduStatus = new List<string> { "FullTime", "PartTime" };
+            if (eduStatus.Contains(model.EducationStatus) && (model.EducationHours == null || model.EducationHours == 0))
+            {
+                ModelState.AddModelError(nameof(ApplyModel.EducationHours), "Please provide credit hours");
+            }
+        }
+
+        private void ValidateVolunteerHours(ApplyModel model)
+        {
+            if (model.VolunteerStatus == "Active")
+            {
+                ModelState.AddModelError(nameof(ApplyModel.VolunteerHours), "Please provide volunteer hours");
+            }
+        }
+
+
         
     }
 }
