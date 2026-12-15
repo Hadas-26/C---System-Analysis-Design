@@ -9,13 +9,19 @@
 }
 
 <div class="text-center mt-5">
-    <h2>Register An Account</h2>
+    <h2>Register An Account
+        <span>
+            <vc:information-component heading-text="Why Register?"
+            body-text="Registering an account let's us easily communicate the status of 
+            your application to you and notify you of any actions you might need to take."></vc:information-component>
+        </span>
+    </h2>
 </div>
 
 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 <form method="post" asp-action="Register">
 
-    <div class="col-6 offset-4 mt-md-5">
+    <div class="col-8 offset-2 col-md-6 offset-md-4 mt-md-5">
         <div class="row mb-2">
             <label class="col-form-label">Enter Your First Name</label>
             <div class="col-md-7">
@@ -92,3 +98,9 @@
     
 
 </form>
+
+
+@section Scripts{
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/popover_script.js"></script>
+}

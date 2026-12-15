@@ -309,7 +309,7 @@ namespace MedicaidEmploymentVerificationApplication.Controllers
 
         private void ValidateVolunteerHours(ApplyModel model)
         {
-            if (model.VolunteerStatus == "Active")
+            if (model.VolunteerStatus == "Active" && (model.VolunteerHours == null || model.VolunteerHours == 0))
             {
                 ModelState.AddModelError(nameof(ApplyModel.VolunteerHours), "Please provide volunteer hours");
             }

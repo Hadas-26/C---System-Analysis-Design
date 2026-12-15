@@ -10,8 +10,8 @@
     <h1>Medicaid Application Form</h1>
 </div>
 
-<div class="row justify-content-center">
-    <div class="col-8 offset-2 offset-md-0 col-md-10 col-lg-8">
+<div class="row justify-content-md-center">
+    <div class="offset-md-0 col-md-10 col-lg-8">
         <div asp-validation-summary="All" class="text-danger"></div>
         <form asp-action="Apply" method="post" enctype="multipart/form-data">
             
@@ -175,7 +175,7 @@
                 <span class="col-auto">
                     <vc:information-component heading-text="Volunteer Status"
                     body-text="Any amount of hours you spend volunteering counts toward work qualifying hours.
-                    If you spent time volunteering, let us know so we can put those hours toward your work hours."></vc:information-component>
+                    If you spent time volunteering, let us know so we can put those hours toward your qualifying hours."></vc:information-component>
                 </span>
 
                 <div class="col d-none" id="VolunteerHoursField">
@@ -190,7 +190,7 @@
                 <span asp-validation-for="EmploymentStatus" class="text-danger col"></span>
             </div>
             <div class="row mb-3">
-                <div class="col-md-9 mb-3 mb-md-0">
+                <div class="col col-sm-9">
                     <div class="form-floating">
                         <select id="EmploymentStatus" asp-for="EmploymentStatus" class="form-select" required>
 
@@ -225,7 +225,7 @@
                 <span asp-validation-for="EducationStatus" class="text-danger col"></span>
             </div>
             <div class="row mb-3">
-                <div class="col-md-9 mb-3 mb-md-0">
+                <div class="col col-sm-9">
                     <div class="form-floating">
                         <select id="EducationStatus" asp-for="EducationStatus" class="form-select" required>
                             <option value="">Education Status</option>
@@ -255,7 +255,7 @@
             </div>
             <div class="row mb-3">
 
-                <div class="form-floating col-md-9">
+                <div class="form-floating col col-sm-9">
                     <select id="MaritalStatus" asp-for="MaritalStatus" class="form-select" required>
                         <option value="">Marital Status</option>
                         <option value="Single">Single</option>
@@ -275,8 +275,8 @@
             <h4 class="mt-4">Exemptions
                 <span>
                     <vc:information-component heading-text="What Are Exemptions"
-                    body-text="Exemptions are exceptions to the rule that requires you to have a set amount of qualifying hours. Check any boxes that
-                    apply to you."></vc:information-component>
+                    body-text="These are exceptions to the rule that requires you to have a set amount of qualifying hours. 
+                    Check any boxes that apply to you."></vc:information-component>
                 </span>
             </h4>
             <hr class="mt-2" />
@@ -290,7 +290,7 @@
                     <label asp-for="DisabilityStatus" class="form-label me-2">Are you legally disabled?</label>
                     <span>
                         <vc:information-component heading-text="Disability Status" 
-                        body-text="If you are a disabled person, you quaify for the disability exemption and
+                        body-text="If you are disabled, you qualify for the disability exemption and
                             can be enrolled in Missouri HealthNet. Please be sure to upload documented proof of your disability
                             to help us confirm your status. This should be in the form of a letter written by your medical provider."></vc:information-component>
                     </span>
@@ -339,8 +339,8 @@
                     <vc:information-component heading-text="Documentation Purpose"
                     body-text="Upload documentation to help
                     us verify things about your application such as you work status, volunteer hours, exemption qualifications, etc.
-                    If you are required to upload any documentation, you will see popups hovering over the upload documents section
-                    which indicate which popups we will need to verify you."></vc:information-component>
+                    If you are required to upload any documentation, you will see popups hovering over the 'Upload documents'' section
+                    which indicate what documents we will need to verify you."></vc:information-component>
                 </span>
             </h4>
             <hr class="mt-2" />
